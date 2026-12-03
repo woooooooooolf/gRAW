@@ -102,14 +102,14 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "bit-set",
-    "version": "0.8.0",
+    "version": "0.11.1",
     "license": "Apache-2.0 OR MIT",
-    "homepage": "https://github.com/contain-rs/bit-set"
+    "homepage": "https://github.com/contain-rs/bit-vec"
   },
   {
     "ecosystem": "Cargo",
     "name": "bit-vec",
-    "version": "0.8.0",
+    "version": "0.10.2",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://github.com/contain-rs/bit-vec"
   },
@@ -172,7 +172,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "cargo_metadata",
-    "version": "0.19.2",
+    "version": "0.23.1",
     "license": "MIT",
     "homepage": "https://github.com/oli-obk/cargo_metadata"
   },
@@ -186,7 +186,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "cargo-platform",
-    "version": "0.1.9",
+    "version": "0.3.3",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/rust-lang/cargo"
   },
@@ -221,14 +221,14 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "clap",
-    "version": "4.6.9",
+    "version": "4.6.10",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/clap-rs/clap"
   },
   {
     "ecosystem": "Cargo",
     "name": "clap_builder",
-    "version": "4.6.7",
+    "version": "4.6.10",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/clap-rs/clap"
   },
@@ -263,7 +263,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "cookie",
-    "version": "0.18.1",
+    "version": "0.18.3",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/SergioBenitez/cookie-rs"
   },
@@ -305,7 +305,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "cssparser",
-    "version": "0.37.0",
+    "version": "0.38.0",
     "license": "MPL-2.0",
     "homepage": "https://github.com/servo/rust-cssparser"
   },
@@ -396,7 +396,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "dom_query",
-    "version": "0.28.0",
+    "version": "0.30.0",
     "license": "MIT",
     "homepage": "https://github.com/niklak/dom_query"
   },
@@ -564,7 +564,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "html5ever",
-    "version": "0.39.0",
+    "version": "0.40.1",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/servo/html5ever"
   },
@@ -697,14 +697,14 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "json-patch",
-    "version": "4.2.0",
+    "version": "5.0.0",
     "license": "MIT/Apache-2.0",
     "homepage": "https://github.com/idubrov/json-patch"
   },
   {
     "ecosystem": "Cargo",
     "name": "jsonptr",
-    "version": "0.7.1",
+    "version": "0.8.2",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/chanced/jsonptr"
   },
@@ -746,7 +746,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "markup5ever",
-    "version": "0.39.0",
+    "version": "0.40.0",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/servo/html5ever"
   },
@@ -781,7 +781,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "muda",
-    "version": "0.20.0",
+    "version": "0.22.1",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://github.com/tauri-apps/muda"
   },
@@ -858,35 +858,35 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "phf",
-    "version": "0.13.1",
+    "version": "0.14.0",
     "license": "MIT",
     "homepage": "https://github.com/rust-phf/rust-phf"
   },
   {
     "ecosystem": "Cargo",
     "name": "phf_codegen",
-    "version": "0.13.1",
+    "version": "0.14.0",
     "license": "MIT",
     "homepage": "https://github.com/rust-phf/rust-phf"
   },
   {
     "ecosystem": "Cargo",
     "name": "phf_generator",
-    "version": "0.13.1",
+    "version": "0.14.0",
     "license": "MIT",
     "homepage": "https://github.com/rust-phf/rust-phf"
   },
   {
     "ecosystem": "Cargo",
     "name": "phf_macros",
-    "version": "0.13.1",
+    "version": "0.14.0",
     "license": "MIT",
     "homepage": "https://github.com/rust-phf/rust-phf"
   },
   {
     "ecosystem": "Cargo",
     "name": "phf_shared",
-    "version": "0.13.1",
+    "version": "0.14.0",
     "license": "MIT",
     "homepage": "https://github.com/rust-phf/rust-phf"
   },
@@ -998,7 +998,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "rfd",
-    "version": "0.17.2",
+    "version": "0.18.0",
     "license": "MIT",
     "homepage": "https://github.com/PolyMeilex/rfd"
   },
@@ -1061,7 +1061,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "selectors",
-    "version": "0.38.0",
+    "version": "0.41.0",
     "license": "MPL-2.0",
     "homepage": "https://github.com/servo/stylo"
   },
@@ -1159,7 +1159,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "servo_arc",
-    "version": "0.4.3",
+    "version": "0.5.0",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/servo/stylo"
   },
@@ -1229,14 +1229,14 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "string_cache",
-    "version": "0.9.0",
+    "version": "0.11.0",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/servo/string-cache"
   },
   {
     "ecosystem": "Cargo",
     "name": "string_cache_codegen",
-    "version": "0.6.1",
+    "version": "0.11.2",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/servo/string-cache"
   },
@@ -1271,56 +1271,56 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "tao",
-    "version": "0.37.1",
+    "version": "0.38.0",
     "license": "Apache-2.0",
     "homepage": "https://github.com/tauri-apps/tao"
   },
   {
     "ecosystem": "Cargo",
     "name": "tauri",
-    "version": "2.12.7",
+    "version": "2.13.0",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://tauri.app/"
   },
   {
     "ecosystem": "Cargo",
     "name": "tauri-build",
-    "version": "2.7.6",
+    "version": "2.8.0",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://tauri.app/"
   },
   {
     "ecosystem": "Cargo",
     "name": "tauri-codegen",
-    "version": "2.7.6",
+    "version": "2.8.0",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://tauri.app/"
   },
   {
     "ecosystem": "Cargo",
     "name": "tauri-macros",
-    "version": "2.7.6",
+    "version": "2.8.0",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://tauri.app/"
   },
   {
     "ecosystem": "Cargo",
     "name": "tauri-plugin",
-    "version": "2.7.1",
+    "version": "2.8.0",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://tauri.app/"
   },
   {
     "ecosystem": "Cargo",
     "name": "tauri-plugin-dialog",
-    "version": "2.8.4",
+    "version": "2.9.0",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://github.com/tauri-apps/plugins-workspace"
   },
   {
     "ecosystem": "Cargo",
     "name": "tauri-plugin-fs",
-    "version": "2.7.1",
+    "version": "2.8.0",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://github.com/tauri-apps/plugins-workspace"
   },
@@ -1334,28 +1334,28 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "tauri-runtime",
-    "version": "2.12.4",
+    "version": "2.13.0",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://tauri.app/"
   },
   {
     "ecosystem": "Cargo",
     "name": "tauri-runtime-wry",
-    "version": "2.12.5",
+    "version": "2.13.0",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://tauri.app/"
   },
   {
     "ecosystem": "Cargo",
     "name": "tauri-utils",
-    "version": "2.10.4",
+    "version": "2.11.0",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://tauri.app/"
   },
   {
     "ecosystem": "Cargo",
     "name": "tauri-winres",
-    "version": "0.3.6",
+    "version": "0.3.7",
     "license": "MIT",
     "homepage": "https://github.com/tauri-apps/winres"
   },
@@ -1481,7 +1481,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "tray-icon",
-    "version": "0.25.1",
+    "version": "0.27.0",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/tauri-apps/tray-icon"
   },
@@ -1579,7 +1579,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "web_atoms",
-    "version": "0.2.5",
+    "version": "0.3.0",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/servo/html5ever"
   },
@@ -1768,7 +1768,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "wry",
-    "version": "0.57.0",
+    "version": "0.58.2",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://github.com/tauri-apps/wry"
   },
@@ -1831,14 +1831,14 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "npm",
     "name": "@oxc-project/types",
-    "version": "0.156.0",
+    "version": "0.160.0",
     "license": "MIT",
     "homepage": "https://oxc.rs"
   },
   {
     "ecosystem": "npm",
     "name": "@rolldown/binding-win32-x64-msvc",
-    "version": "1.2.19",
+    "version": "1.3.4",
     "license": "MIT",
     "homepage": "https://rolldown.rs/"
   },
@@ -1852,28 +1852,28 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "npm",
     "name": "@tauri-apps/api",
-    "version": "2.12.5",
+    "version": "2.13.0",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://github.com/tauri-apps/tauri#readme"
   },
   {
     "ecosystem": "npm",
     "name": "@tauri-apps/cli",
-    "version": "2.12.6",
+    "version": "2.13.0",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://github.com/tauri-apps/tauri#readme"
   },
   {
     "ecosystem": "npm",
     "name": "@tauri-apps/cli-win32-x64-msvc",
-    "version": "2.12.6",
+    "version": "2.13.0",
     "license": "Apache-2.0 OR MIT",
     "homepage": "https://github.com/tauri-apps/tauri#readme"
   },
   {
     "ecosystem": "npm",
     "name": "@tauri-apps/plugin-dialog",
-    "version": "2.8.4",
+    "version": "2.9.0",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/tauri-apps/plugins-workspace"
   },
@@ -1887,7 +1887,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "npm",
     "name": "@types/react",
-    "version": "19.3.0",
+    "version": "19.3.3",
     "license": "MIT",
     "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react"
   },
@@ -1956,6 +1956,13 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   },
   {
     "ecosystem": "npm",
+    "name": "napi-windows-process-start-time",
+    "version": "0.1.0",
+    "license": "MIT",
+    "homepage": "https://github.com/sapphi-red/napi-windows-process-start-time#readme"
+  },
+  {
+    "ecosystem": "npm",
     "name": "picocolors",
     "version": "1.1.1",
     "license": "ISC",
@@ -1971,7 +1978,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "npm",
     "name": "postcss",
-    "version": "8.5.32",
+    "version": "8.5.34",
     "license": "MIT",
     "homepage": "https://postcss.org/"
   },
@@ -1992,7 +1999,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "npm",
     "name": "rolldown",
-    "version": "1.2.19",
+    "version": "1.3.4",
     "license": "MIT",
     "homepage": "https://rolldown.rs/"
   },
@@ -2006,7 +2013,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "npm",
     "name": "source-map-js",
-    "version": "1.2.2",
+    "version": "1.2.4",
     "license": "BSD-3-Clause",
     "homepage": "https://github.com/7rulnik/source-map-js"
   },
@@ -2027,7 +2034,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "npm",
     "name": "vite",
-    "version": "8.3.8",
+    "version": "8.4.0",
     "license": "MIT",
     "homepage": "https://vite.dev"
   }
