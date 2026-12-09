@@ -1845,7 +1845,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "npm",
     "name": "@rolldown/pluginutils",
-    "version": "1.0.1",
+    "version": "1.1.1",
     "license": "MIT",
     "homepage": "https://github.com/rolldown/plugins/tree/main/packages/pluginutils#readme"
   },
@@ -1908,7 +1908,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "npm",
     "name": "@vitejs/plugin-react",
-    "version": "6.3.0",
+    "version": "6.3.1",
     "license": "MIT",
     "homepage": "https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#readme"
   },
@@ -2034,7 +2034,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "npm",
     "name": "vite",
-    "version": "8.4.0",
+    "version": "8.4.1",
     "license": "MIT",
     "homepage": "https://vite.dev"
   }
