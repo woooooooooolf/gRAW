@@ -62,7 +62,7 @@ gRAW generates deterministic, headerless RAW test images for sensor-pipeline dev
 | Monochrome Test Patterns | Fixed Fill, Horizontal Gray Gradient, Vertical Gray Gradient, Gray Steps, Checkerboard, Random Noise, Black, White | Mono and all color CFAs |
 | Color Test Patterns | Color Bars, Color Gradient, RGB Gradients | Bayer and Quad Bayer CFAs only |
 
-When a color pattern is active and the CFA is changed to Mono, gRAW automatically selects Gray Steps as a compatible fallback. The same rule is enforced by both frontend and Rust backend validation.
+When a color pattern is active and the CFA is changed to Mono, gRAW automatically selects Gray Steps as a compatible fallback. The GUI applies this fallback when editing. Rust validation and the CLI reject incompatible combinations supplied directly.
 
 ## System requirements
 
@@ -73,8 +73,8 @@ When a color pattern is active and the CFA is changed to Mono, gRAW automaticall
 
 ### Development
 
-- Node.js 22 or newer and npm.
-- Stable Rust toolchain with `rustfmt`.
+- Node.js 22.12.0 or newer and npm.
+- Stable Rust toolchain with `rustfmt` and `clippy`.
 - Microsoft C++ Build Tools required by Tauri on Windows.
 - WebView2 development/runtime components.
 
@@ -106,13 +106,18 @@ npm run tauri dev
 
 | Command | Purpose |
 | --- | --- |
-| `npm run licenses:check` | Regenerate and verify that third-party component data matches the lockfiles |
+| `npm run versions:check` | Check package, lockfile, Tauri and Cargo versions |
+| `npm run release:check` | Check the release note format |
+| `npm run licenses:check` | Compare generated component data in memory without modifying files |
+| `npm run lint` | Check TypeScript/TSX formatting and React Hooks rules |
 | `npm run build` | Type-check and build the React frontend |
 | `npm run test:frontend` | Run input, viewport, typography, CFA, and interface regression tests |
+| `npm run test:ui` | Exercise the built UI in headless Edge with simulated native APIs. Set `GRAW_BROWSER` to use a different Chromium binary |
 | `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check` | Verify Rust formatting |
 | `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --all-features -- -D warnings` | Run strict Rust lint checks |
 | `cargo test --manifest-path src-tauri/Cargo.toml` | Run RAW layout, packing, pattern, and generator tests |
 | `npm run tauri build -- --no-bundle` | Build the portable Windows executable |
+| `npm run test:cli` | Run the built Release EXE and compare exact output bytes and layout with frontend calculations |
 
 The unbundled executable is written to `src-tauri/target/release/graw.exe`. Iteration artifacts use the naming convention `gRAW-v<version>-windows-x64.exe` and ship with a `.sha256` checksum file. Verify the download with:
 
@@ -129,7 +134,7 @@ The [GitHub Actions workflow](./.github/workflows/ci.yml) runs on pushes, pull r
 - Third-party component data consistency.
 - Frontend tests and production build.
 - Rust formatting and strict lint checks.
-- Rust unit and integration tests.
+- Rust unit tests, browser interaction tests and CLI end-to-end tests against the Windows executable.
 
 The badges above show the live CI and latest release status.
 
@@ -137,7 +142,7 @@ In addition, the [release workflow](./.github/workflows/release.yml) builds the 
 
 ## Command-line usage
 
-The same EXE opens the GUI without arguments and runs a headless generation task when given arguments. Every parameter affecting the selected output must be explicit. The CLI supports --dry-run, replacement of existing output, progress, and cancellation.
+The same EXE opens the GUI without arguments and runs a headless generation task when given arguments. Every parameter affecting the selected output must be explicit. The CLI supports `--dry-run`, replacement of existing output, progress, and cancellation.
 
 See the [CLI guide](./docs/CLI.en.md) for parameters, conditional requirements, and reliable PowerShell/CMD/Python invocation. Direct invocation of a Windows GUI-subsystem executable may return early; automation must wait for completion and inspect the exit code.
 
@@ -149,20 +154,22 @@ For a valid configuration, gRAW calculates the file size as:
 total size = file offset + aligned frame stride × frame count
 ```
 
-Rows and frames are padded to their configured alignments. Offset, row-padding, and frame-padding regions each have an independently configurable fill byte. Generation is written to a temporary file first and renamed into place only after successful completion; cancelled or failed runs remove the temporary output.
+Rows and frames are padded to their configured alignments. Offset, row-padding, and frame-padding regions each have an independently configurable fill byte. The generator writes and syncs a temporary file in the destination directory before committing it. If adding `.raw` changes the GUI destination to an existing file, gRAW asks before replacing it. For a new destination, gRAW refuses to replace a file that appears during generation. The CLI uses the exact path and replaces existing files without prompting.
+
+Closing the GUI during a write requests cancellation and waits for cleanup. Once the final commit begins, the window waits for it to finish. Cleanup errors, forced termination or power loss can leave a `.part` file. Click a generation error in the status bar to see its full details.
 
 ## Project layout
 
 ```text
 gRAW/
 ├─ .github/workflows/   GitHub Actions CI
-├─ scripts/             License-data generation
+├─ scripts/             License, version and release checks
 ├─ src/                 React and TypeScript frontend
 │  ├─ components/       UI components
 │  └─ generated/        Generated third-party license data
 ├─ src-tauri/           Tauri and Rust backend
 │  └─ src/raw/          Layout, patterns, packing, and file generation
-├─ tests/               Frontend regression tests
+├─ tests/               Frontend, browser and CLI regression tests
 └─ release/             Local portable release artifacts (Git-ignored)
 ```
 

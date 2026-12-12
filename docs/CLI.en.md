@@ -110,7 +110,7 @@ if result.returncode:
 | 3 | Output path, disk-space or write failure |
 | 130 | Cooperative user cancellation |
 
-When attached to a console, Ctrl+C and Ctrl+Break set the generator's cancellation flag. Cleanup takes place at generator checkpoints. Forced termination, shutdown and power loss can leave temporary files. I/O failures can also occur during generation.
+When attached to a console, Ctrl+C and Ctrl+Break set the generator's cancellation flag. Cleanup takes place at generator checkpoints. A request arriving after the final commit starts can be too late. Check the exit code. Cleanup failures are reported as output errors with the temporary path. Forced termination, shutdown and power loss can leave temporary files. I/O failures can also occur during generation.
 
 ## Developer verification
 
@@ -119,4 +119,4 @@ npm run tauri build -- --no-bundle
 npm run test:cli
 ```
 
-Tests default to `src-tauri/target/release/graw.exe`. Set `GRAW_EXE` to test a different executable. They explicitly wait for the process and cover exact bytes, CFA mapping, all patterns and formats, explicit parameters, errors, overwriting and paths.
+Tests default to `src-tauri/target/release/graw.exe`. Set `GRAW_EXE` to test a different executable. They explicitly wait for the process and cover exact bytes, CFA mapping, all patterns and formats, explicit parameters, errors, overwriting and paths. The suite also compares frontend byte layouts with the executable’s `--dry-run` output.

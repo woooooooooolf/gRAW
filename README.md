@@ -62,7 +62,7 @@ gRAW 用于生成确定性的无文件头 RAW 测试图像，适合传感器图�
 | 黑白测试图案 | 固定值填充、水平灰度渐变、垂直灰度渐变、灰阶阶梯、棋盘格、随机噪声、全黑、全白 | Mono 及全部彩色 CFA |
 | 彩色测试图案 | 彩条、彩色渐变、RGB 渐变 | Bayer 与 Quad Bayer CFA |
 
-当正在使用彩色图案并将 CFA 切换为 Mono 时，gRAW 会自动回退到兼容的“灰阶阶梯”。前端校验与 Rust 后端会执行相同的限制规则。
+当正在使用彩色图案并将 CFA 切换为 Mono 时，gRAW 会自动回退到兼容的“灰阶阶梯”。此回退只在界面编辑时执行。Rust 校验和 CLI 会拒绝直接传入的不兼容组合。
 
 ## 系统要求
 
@@ -73,8 +73,8 @@ gRAW 用于生成确定性的无文件头 RAW 测试图像，适合传感器图�
 
 ### 开发环境
 
-- Node.js 22 或更高版本及 npm。
-- Stable Rust 工具链，并安装 `rustfmt`。
+- Node.js 22.12.0 或更高版本及 npm。
+- Stable Rust 工具链，并安装 `rustfmt` 和 `clippy`。
 - Tauri 在 Windows 上所需的 Microsoft C++ Build Tools。
 - WebView2 开发/运行时组件。
 
@@ -106,13 +106,18 @@ npm run tauri dev
 
 | 命令 | 用途 |
 | --- | --- |
-| `npm run licenses:check` | 重新生成并检查第三方组件清单是否与锁文件一致 |
+| `npm run versions:check` | 核对前端、锁文件、Tauri 和 Cargo 的版本 |
+| `npm run release:check` | 检查发布说明格式 |
+| `npm run licenses:check` | 在内存中生成并比对第三方组件清单，不改写文件 |
+| `npm run lint` | 检查前端 TS/TSX 格式及 React Hooks 规则 |
 | `npm run build` | 对 React 前端进行类型检查和生产构建 |
 | `npm run test:frontend` | 执行输入、窗口缩放、字号、CFA 和界面回归测试 |
+| `npm run test:ui` | 在构建后使用无头 Edge 验证界面交互，模拟原生接口。可用 `GRAW_BROWSER` 指定其他 Chromium 可执行文件 |
 | `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check` | 检查 Rust 代码格式 |
 | `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --all-features -- -D warnings` | 严格检查 Rust 代码质量 |
 | `cargo test --manifest-path src-tauri/Cargo.toml` | 执行 RAW 布局、打包、图案和生成器测试 |
 | `npm run tauri build -- --no-bundle` | 构建 Windows 便携版程序 |
+| `npm run test:cli` | 对构建的 Release EXE 执行字节回归与前端布局交叉验证 |
 
 未打包的可执行文件生成在 `src-tauri/target/release/graw.exe`。每轮迭代的便携版采用 `gRAW-v<版本>-windows-x64.exe` 命名，并同步提供 `.sha256` 校验文件，可通过以下命令核对：
 
@@ -129,7 +134,7 @@ Get-FileHash -Algorithm SHA256 .\gRAW-v<版本>-windows-x64.exe
 - 第三方组件清单一致性。
 - 前端测试和生产构建。
 - Rust 格式与严格代码检查。
-- Rust 单元测试与集成测试。
+- Rust 单元测试、浏览器交互测试和基于 Windows 可执行文件的 CLI 端到端测试。
 
 顶部徽章显示 CI 与最新发布状态。
 
@@ -137,7 +142,7 @@ Get-FileHash -Algorithm SHA256 .\gRAW-v<版本>-windows-x64.exe
 
 ## 命令行调用
 
-同一个 EXE 无参数时打开界面，有参数时直接执行命令行任务。CLI 要求所有影响当前输出的生成参数显式提供，支持 --dry-run 仅检查、直接覆盖已有输出、进度和取消。
+同一个 EXE 无参数时打开界面，有参数时直接执行命令行任务。CLI 要求所有影响当前输出的生成参数显式提供，支持 `--dry-run` 仅检查、直接覆盖已有输出、进度和取消。
 
 参数清单、条件必填规则及 PowerShell/CMD/Python 的可靠等待方式见 [命令行使用指南](./docs/CLI.md)。Windows GUI 子系统程序的直接调用可能提前返回，自动化时请按指南等待进程退出并检查退出码。
 
@@ -149,20 +154,22 @@ Get-FileHash -Algorithm SHA256 .\gRAW-v<版本>-windows-x64.exe
 文件总大小 = 文件起始偏移 + 对齐后的帧跨度 × 帧数量
 ```
 
-每行和每帧都会按照设定的对齐值进行填充。起始偏移、行末填充和帧末填充可以分别设置填充字节。生成过程先写入临时文件，仅在成功完成后将其重命名为目标文件；取消或失败时会删除临时输出。
+每行和每帧都会按照设定的对齐值进行填充。起始偏移、行末填充和帧末填充可以分别设置填充字节。程序在目标目录写入临时文件并同步，成功后再提交。GUI 补上 `.raw` 后若指向另一个已有文件，会针对最终文件名询问是否替换。若选择的是新目标，生成期间出现的同名文件会受到保护。CLI 按原样使用指定路径，直接覆盖已有文件。
+
+写入中正常关闭 GUI 会请求取消并等待清理。进入最终提交后会等待提交完成。清理失败、强制结束进程或断电可能留下 `.part` 文件。点击底栏的生成错误可查看完整详情。
 
 ## 项目结构
 
 ```text
 gRAW/
 ├─ .github/workflows/   GitHub Actions 持续集成
-├─ scripts/             第三方许可证数据生成脚本
+├─ scripts/             许可证数据生成、版本和发布说明校验
 ├─ src/                 React 与 TypeScript 前端
 │  ├─ components/       界面组件
 │  └─ generated/        自动生成的第三方许可证数据
 ├─ src-tauri/           Tauri 与 Rust 后端
 │  └─ src/raw/          布局、图案、打包和文件生成
-├─ tests/               前端回归测试
+├─ tests/               前端、浏览器与 CLI 回归测试
 └─ release/             本地便携版产物（Git 忽略）
 ```
 
