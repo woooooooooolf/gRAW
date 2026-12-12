@@ -1,34 +1,43 @@
-export type StorageFormat =
-  | "unpacked8"
-  | "unpacked16"
-  | "mipi10"
-  | "mipi12"
-  | "mipi14";
+export const STORAGE_FORMATS = [
+  "unpacked8",
+  "unpacked16",
+  "mipi10",
+  "mipi12",
+  "mipi14",
+] as const;
+export type StorageFormat = (typeof STORAGE_FORMATS)[number];
 
+export const CFA_PATTERNS = [
+  "mono",
+  "rggb",
+  "grbg",
+  "gbrg",
+  "bggr",
+  "quadRggb",
+  "quadGrbg",
+  "quadGbrg",
+  "quadBggr",
+] as const;
+export type CfaPattern = (typeof CFA_PATTERNS)[number];
+
+export const MONOCHROME_TEST_PATTERNS = [
+  "fixed",
+  "horizontalGradient",
+  "verticalGradient",
+  "graySteps",
+  "checkerboard",
+  "randomNoise",
+  "black",
+  "white",
+] as const;
+
+export const COLOR_TEST_PATTERNS = ["colorBars", "colorGradient", "rgbGradient"] as const;
+
+export type TestPattern =
+  | (typeof MONOCHROME_TEST_PATTERNS)[number]
+  | (typeof COLOR_TEST_PATTERNS)[number];
 export type Endianness = "little" | "big";
 export type BitAlignment = "lsb" | "msb";
-export type CfaPattern =
-  | "mono"
-  | "rggb"
-  | "grbg"
-  | "gbrg"
-  | "bggr"
-  | "quadRggb"
-  | "quadGrbg"
-  | "quadGbrg"
-  | "quadBggr";
-export type TestPattern =
-  | "fixed"
-  | "horizontalGradient"
-  | "verticalGradient"
-  | "graySteps"
-  | "colorBars"
-  | "colorGradient"
-  | "rgbGradient"
-  | "checkerboard"
-  | "randomNoise"
-  | "black"
-  | "white";
 
 export interface PixelValues {
   mono: number;
@@ -60,27 +69,19 @@ export interface RawConfig {
   frameCount: number;
 }
 
-export interface FrameLayout {
+interface Layout<Bytes extends number | bigint> {
   maxValue: number;
-  rowPayload: number;
-  rowStride: number;
-  rowPadding: number;
-  frameData: number;
-  frameStride: number;
-  framePadding: number;
-  totalSize: number;
+  rowPayload: Bytes;
+  rowStride: Bytes;
+  rowPadding: Bytes;
+  frameData: Bytes;
+  frameStride: Bytes;
+  framePadding: Bytes;
+  totalSize: Bytes;
 }
 
-export interface LocalLayout {
-  maxValue: number;
-  rowPayload: bigint;
-  rowStride: bigint;
-  rowPadding: bigint;
-  frameData: bigint;
-  frameStride: bigint;
-  framePadding: bigint;
-  totalSize: bigint;
-}
+export type FrameLayout = Layout<number>;
+export type LocalLayout = Layout<bigint>;
 
 export interface GenerationProgress {
   stage: "preparing" | "offset" | "pixels" | "framePadding" | "finalizing";
