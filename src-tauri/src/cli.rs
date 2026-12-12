@@ -357,7 +357,7 @@ fn execute(args: impl IntoIterator<Item = OsString>) -> u8 {
             let _ = writeln!(io::stderr().lock(), "error: {error}");
             2
         }
-        Err(GenerationError::Output(error)) => {
+        Err(error @ (GenerationError::Output(_) | GenerationError::AlreadyExists)) => {
             let _ = writeln!(
                 io::stderr().lock(),
                 "error: --output {}: {error}",
