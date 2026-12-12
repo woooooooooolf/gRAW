@@ -146,6 +146,14 @@ impl RawConfig {
     }
 
     pub fn validate_detailed(&self) -> Result<FrameLayout, ConfigError> {
+        self.validate_limits()?;
+        self.validate_storage()?;
+        self.validate_pattern()?;
+        let max_value = self.validate_pixels()?;
+        self.layout(max_value)
+    }
+
+    fn validate_limits(&self) -> Result<(), ConfigError> {
         if self.width == 0 || self.height == 0 {
             return Err(ConfigError::new(
                 &["--width", "--height"],
@@ -197,6 +205,10 @@ impl RawConfig {
                 "随机种子超过前端可精确表示的范围",
             ));
         }
+        Ok(())
+    }
+
+    fn validate_storage(&self) -> Result<(), ConfigError> {
         if !(8..=16).contains(&self.bit_depth) {
             return Err(ConfigError::new(
                 &["--bit-depth"],
@@ -249,6 +261,10 @@ impl RawConfig {
             _ => {}
         }
 
+        Ok(())
+    }
+
+    fn validate_pattern(&self) -> Result<(), ConfigError> {
         if self.cfa_pattern == CfaPattern::Mono && self.test_pattern.requires_color_cfa() {
             return Err(ConfigError::new(
                 &["--cfa-pattern", "--test-pattern"],
@@ -268,32 +284,34 @@ impl RawConfig {
             ));
         }
 
+        Ok(())
+    }
+
+    fn validate_pixels(&self) -> Result<u16, ConfigError> {
         let max_value = if self.bit_depth == 16 {
             u16::MAX
         } else {
             ((1u32 << self.bit_depth) - 1) as u16
         };
-        for (name, value) in [
-            ("Mono", self.pixel_values.mono),
-            ("R", self.pixel_values.r),
-            ("Gr", self.pixel_values.gr),
-            ("Gb", self.pixel_values.gb),
-            ("B", self.pixel_values.b),
+        for (name, flags, value) in [
+            ("Mono", &["--mono"], self.pixel_values.mono),
+            ("R", &["--r"], self.pixel_values.r),
+            ("Gr", &["--gr"], self.pixel_values.gr),
+            ("Gb", &["--gb"], self.pixel_values.gb),
+            ("B", &["--b"], self.pixel_values.b),
         ] {
             if value > max_value {
                 return Err(ConfigError::new(
-                    match name {
-                        "Mono" => &["--mono"][..],
-                        "R" => &["--r"][..],
-                        "Gr" => &["--gr"][..],
-                        "Gb" => &["--gb"][..],
-                        _ => &["--b"][..],
-                    },
+                    flags,
                     format!("{name} 像素值超过当前位深的最大值 {max_value}"),
                 ));
             }
         }
 
+        Ok(max_value)
+    }
+
+    fn layout(&self, max_value: u16) -> Result<FrameLayout, ConfigError> {
         let row_payload = match self.storage_format {
             StorageFormat::Unpacked8 => self.width as u64,
             StorageFormat::Unpacked16 => checked_mul(self.width as u64, 2, "行字节数溢出")?,

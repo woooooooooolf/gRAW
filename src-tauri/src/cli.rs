@@ -131,9 +131,18 @@ impl Cli {
         {
             return Err("--output: path must not be empty".into());
         }
+        let config = self.raw_config();
+        let layout = config
+            .validate_detailed()
+            .map_err(|error| error.to_string())?;
+        self.check_conditional_parameters(&layout)?;
+        Ok((config, layout))
+    }
+
+    fn raw_config(&self) -> RawConfig {
         // Only inactive fields receive neutral internal placeholders. Every
         // field that contributes to output is required below, before any I/O.
-        let config = RawConfig {
+        RawConfig {
             width: self.width,
             height: self.height,
             bit_depth: self.bit_depth,
@@ -159,13 +168,10 @@ impl Cli {
             row_padding_fill: self.row_padding_fill.unwrap_or(0),
             frame_padding_fill: self.frame_padding_fill.unwrap_or(0),
             frame_count: self.frame_count,
-        };
+        }
+    }
 
-        // Shared validation checks ranges and combinations before layout-dependent
-        // requirements. It never normalizes or clamps an explicit user value.
-        let layout = config
-            .validate_detailed()
-            .map_err(|error| error.to_string())?;
+    fn check_conditional_parameters(&self, layout: &FrameLayout) -> Result<(), String> {
         let unpacked16 = self.storage_format == StorageFormat::Unpacked16;
         let fixed = self.test_pattern == TestPattern::Fixed;
         let mono = self.cfa_pattern == CfaPattern::Mono;
@@ -259,7 +265,7 @@ impl Cli {
             }
         }
         if errors.is_empty() {
-            Ok((config, layout))
+            Ok(())
         } else {
             Err(errors.join("\n  "))
         }

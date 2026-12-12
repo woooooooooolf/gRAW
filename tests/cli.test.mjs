@@ -22,18 +22,18 @@ function argumentsFor(overrides = {}) {
     "row-alignment": 1, "frame-alignment": 1, "file-offset": 0,
     ...overrides,
   };
-  return Object.entries(config).flatMap(([key, value]) => value === undefined ? [] : ["--" + key, String(value)]);
+  return Object.entries(config).flatMap(([key, value]) => value === undefined ? [] : [`--${key}`, String(value)]);
 }
 
 function run(args, options = {}) {
   const result = spawnSync(exe, args, { encoding: "utf8", timeout: 20_000, windowsHide: true, ...options });
   assert.ifError(result.error);
-  assert.notEqual(result.status, null, "No exit status: " + result.stderr);
+  assert.notEqual(result.status, null, `No exit status: ${result.stderr}`);
   return result;
 }
 
 function generate(overrides = {}, extra = []) {
-  const output = join(directory, "图像 空格-" + (++serial) + ".raw");
+  const output = join(directory, `图像 空格-${++serial}.raw`);
   const result = run(["--output", output, ...argumentsFor(overrides), ...extra]);
   assert.equal(result.status, 0, result.stderr);
   return { ...result, output, bytes: readFileSync(output) };
@@ -101,7 +101,7 @@ test("fixed CFA samples preserve all four channels, including Quad Bayer", () =>
   for (const quad of [false, true]) {
     for (const [cfa, matrix] of Object.entries(matrices)) {
       const config = { height: 4, "storage-format": "unpacked8", "bit-depth": 8,
-        "cfa-pattern": quad ? "quad-" + cfa : cfa, "test-pattern": "fixed", r: 1, gr: 2, gb: 3, b: 4 };
+        "cfa-pattern": quad ? `quad-${cfa}` : cfa, "test-pattern": "fixed", r: 1, gr: 2, gb: 3, b: 4 };
       const result = generate(config);
       const expected = Array.from({ length: 16 }, (_, i) => {
         const x = i % 4, y = Math.floor(i/4), step = quad ? 2 : 1;
@@ -127,7 +127,7 @@ test("all eleven patterns work with all five storage formats", () => {
     for (const [pattern, options] of Object.entries(patterns)) {
       const result = generate({ "storage-format": format, "bit-depth": depth,
         "test-pattern": pattern, ...(format === "unpacked16" ? { endianness: "little", "bit-alignment": "lsb" } : {}), ...options });
-      assert.equal(result.bytes.length, rowSize*2, format + "/" + pattern);
+      assert.equal(result.bytes.length, rowSize*2, `${format}/${pattern}`);
     }
   }
 });
@@ -216,4 +216,20 @@ test("relative paths use caller cwd and get no implicit extension", () => {
   assert.equal(result.status, 0, result.stderr);
   assert.equal(readFileSync(join(directory, "exact-name")).length, 10);
   assert.equal(existsSync(join(directory, "exact-name.raw")), false);
+});
+
+test("gradient, step and checker patterns preserve pixel contents at odd extents", () => {
+  const cases = [
+    ["horizontal-gradient", {}, [0,63,127,191,255, 0,63,127,191,255, 0,63,127,191,255]],
+    ["vertical-gradient", {}, [0,0,0,0,0, 127,127,127,127,127, 255,255,255,255,255]],
+    ["gray-steps", {"gray-steps":3}, [0,0,127,127,255, 0,0,127,127,255, 0,0,127,127,255]],
+    ["checkerboard", {"checker-size":2}, [255,255,0,0,255, 255,255,0,0,255, 0,0,255,255,0]],
+  ];
+  for (const [pattern, args, expected] of cases) {
+    const { bytes } = generate({
+      width: 5, height: 3, "storage-format": "unpacked8", "bit-depth": 8,
+      "test-pattern": pattern, "frame-count": 2, ...args,
+    });
+    assert.deepEqual([...bytes], [...expected, ...expected], pattern);
+  }
 });
