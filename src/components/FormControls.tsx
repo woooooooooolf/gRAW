@@ -1,30 +1,30 @@
-import { useEffect, useState, type ReactNode } from "react";
-import type { Translate } from "../i18n";
+import type { ReactNode } from "react";
 import { normalizeUnsignedInteger } from "../input";
 
-interface FieldProps {
+interface ControlProps {
+  id: string;
   label: string;
-  htmlFor?: string;
   error?: string;
   hint?: string;
   className?: string;
-  children: ReactNode;
 }
 
-export function Field({
+function Field({
+  id,
   label,
-  htmlFor,
   error,
   hint,
   className = "",
   children,
-}: FieldProps) {
+}: ControlProps & { children: ReactNode }) {
   return (
     <div className={`field ${error ? "field-error" : ""} ${className}`}>
-      <label htmlFor={htmlFor}>{label}</label>
+      <label htmlFor={id} title={label}>
+        {label}
+      </label>
       {children}
       {(error || hint) && (
-        <span className={error ? "field-message error" : "field-message"}>
+        <span id={`${id}-message`} className={error ? "field-message error" : "field-message"}>
           {error || hint}
         </span>
       )}
@@ -32,91 +32,37 @@ export function Field({
   );
 }
 
-interface NumberFieldProps {
-  id: string;
-  label: string;
-  value: number;
-  onChange: (value: number) => void;
-  onValidityChange?: (id: string, invalid: boolean) => void;
-  errorCode?: string;
-  t: Translate;
-  min?: number;
-  max?: number;
-  suffix?: string;
-  disabled?: boolean;
-  hint?: string;
-  className?: string;
+function accessibilityProps({ id, error, hint }: ControlProps, longValue?: string) {
+  return {
+    id,
+    "aria-invalid": Boolean(error),
+    "aria-describedby": error || hint ? `${id}-message` : undefined,
+    title: error || hint || longValue,
+  };
 }
 
-export function NumberField({
-  id,
-  label,
-  value,
-  onChange,
-  onValidityChange,
-  errorCode,
-  t,
-  min,
-  max,
-  suffix,
-  disabled,
-  hint,
-  className,
-}: NumberFieldProps) {
-  const [draft, setDraft] = useState(() => String(value));
-  const [editing, setEditing] = useState(false);
-  const empty = draft.length === 0;
-  const numericDraft = Number(draft);
+interface NumberFieldProps extends ControlProps {
+  value: string;
+  onChange: (value: string) => void;
+  onBlur: () => void;
+  suffix?: string;
+}
 
-  useEffect(() => {
-    if (!editing) setDraft(String(value));
-  }, [editing, value]);
-
-  useEffect(
-    () => () => onValidityChange?.(id, false),
-    [id, onValidityChange],
-  );
-
-  function handleChange(raw: string) {
-    if (!/^\d*$/.test(raw)) return;
-    const normalized = normalizeUnsignedInteger(raw);
-    setDraft(normalized);
-    onValidityChange?.(id, normalized === "");
-    if (normalized !== "") onChange(Number(normalized));
-  }
-
+export function NumberField({ value, onChange, onBlur, suffix, ...field }: NumberFieldProps) {
   return (
-    <Field
-      label={label}
-      htmlFor={id}
-      error={
-        empty
-          ? t("error.required")
-          : errorCode
-            ? t(`error.${errorCode}`)
-            : undefined
-      }
-      hint={hint}
-      className={className}
-    >
+    <Field {...field}>
       <div className="input-shell">
         <input
-          id={id}
+          {...accessibilityProps(field, value.length > 10 ? value : undefined)}
           type="text"
-          role="spinbutton"
           inputMode="numeric"
           pattern="[0-9]*"
-          value={draft}
-          disabled={disabled}
-          aria-invalid={empty || Boolean(errorCode)}
-          aria-valuemin={min}
-          aria-valuemax={max}
-          aria-valuenow={
-            empty || !Number.isFinite(numericDraft) ? undefined : numericDraft
-          }
-          onFocus={() => setEditing(true)}
-          onBlur={() => setEditing(false)}
-          onChange={(event) => handleChange(event.currentTarget.value)}
+          value={value}
+          onBlur={onBlur}
+          onChange={(event) => {
+            const raw = event.currentTarget.value;
+            if (/^\d*$/.test(raw)) onChange(normalizeUnsignedInteger(raw));
+          }}
         />
         {suffix && <span className="input-suffix">{suffix}</span>}
       </div>
@@ -124,71 +70,64 @@ export function NumberField({
   );
 }
 
-interface SelectOption {
-  value: string | number;
+interface SelectOption<T> {
+  value: T;
   label: string;
 }
 
-interface SelectOptionGroup {
+interface SelectOptionGroup<T> {
   label: string;
-  options: SelectOption[];
+  options: SelectOption<T>[];
 }
 
-interface SelectFieldProps {
-  id: string;
-  label: string;
-  value: string | number;
-  onChange: (value: string) => void;
-  options?: SelectOption[];
-  optionGroups?: SelectOptionGroup[];
+interface SelectFieldProps<T> extends ControlProps {
+  value: T;
+  onChange: (value: T) => void;
+  options?: SelectOption<T>[];
+  optionGroups?: SelectOptionGroup<T>[];
   disabled?: boolean;
-  hint?: string;
-  error?: string;
-  className?: string;
 }
 
-export function SelectField({
-  id,
-  label,
+function renderOption<T extends string | number>({ value, label }: SelectOption<T>) {
+  return (
+    <option key={value} value={value}>
+      {label}
+    </option>
+  );
+}
+
+export function SelectField<T extends string | number>({
   value,
   onChange,
   options = [],
   optionGroups = [],
   disabled,
-  hint,
-  error,
-  className,
-}: SelectFieldProps) {
+  ...field
+}: SelectFieldProps<T>) {
+  function select(raw: string) {
+    const choices = optionGroups.length
+      ? optionGroups.flatMap((group) => group.options)
+      : options;
+    const choice = choices.find((option) => String(option.value) === raw);
+    if (choice) onChange(choice.value);
+  }
+
   return (
-    <Field
-      label={label}
-      htmlFor={id}
-      hint={hint}
-      error={error}
-      className={className}
-    >
+    <Field {...field}>
       <div className="select-shell">
         <select
-          id={id}
+          {...accessibilityProps(field)}
           value={value}
           disabled={disabled}
-          onChange={(event) => onChange(event.currentTarget.value)}
+          onChange={(event) => select(event.currentTarget.value)}
         >
           {optionGroups.length > 0
             ? optionGroups.map((group) => (
-              <optgroup key={group.label} label={group.label}>
-                {group.options.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </optgroup>
-            ))
-            : options.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
+                <optgroup key={group.label} label={group.label}>
+                  {group.options.map(renderOption)}
+                </optgroup>
+              ))
+            : options.map(renderOption)}
         </select>
         <span className="select-chevron">⌄</span>
       </div>

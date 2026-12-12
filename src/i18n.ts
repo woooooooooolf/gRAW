@@ -1,9 +1,7 @@
 import type { Language } from "./types";
 
-const zh: Record<string, string> = {
-  "app.name": "gRAW",
+const zh = {
   "app.subtitle": "RAW 图像生成器",
-  "app.tagline": "精确构造 Bayer RAW 测试数据",
   "header.language": "语言",
   "header.theme": "主题",
   "header.fontSize": "阅读字号",
@@ -27,8 +25,6 @@ const zh: Record<string, string> = {
   "section.storageHint": "设置位深、打包方式和字节布局",
   "section.file": "文件布局",
   "section.fileHint": "定义偏移、多帧组织和结构对齐",
-  "section.advanced": "高级参数",
-  "section.advancedHint": "控制有效位位置与各区域填充字节",
   "section.summary": "生成信息",
   "section.summaryHint": "当前参数对应的文件大小和帧组织",
   "field.width": "宽度",
@@ -54,7 +50,6 @@ const zh: Record<string, string> = {
   "field.offsetFill": "偏移填充",
   "field.rowFill": "行末填充",
   "field.frameFill": "帧末填充",
-  "field.hexValue": "十六进制",
   "endian.little": "小端",
   "endian.big": "大端",
   "align.lsb": "LSB 对齐",
@@ -81,7 +76,6 @@ const zh: Record<string, string> = {
   "summary.offset": "文件偏移",
   "summary.frame": "帧",
   "summary.padding": "填充",
-  "summary.noPadding": "无填充",
   "status.ready": "参数有效，可以生成",
   "status.invalid": "请修正标记的参数后再生成",
   "status.generating": "正在生成 RAW 文件",
@@ -94,9 +88,6 @@ const zh: Record<string, string> = {
   "stage.framePadding": "写入帧填充",
   "stage.finalizing": "同步并完成文件",
   "progress.frame": "帧",
-  "progress.written": "已写入",
-  "progress.speed": "速度",
-  "progress.elapsed": "耗时",
   "progress.remaining": "预计剩余",
   "action.generate": "生成 RAW",
   "action.cancel": "取消生成",
@@ -106,21 +97,16 @@ const zh: Record<string, string> = {
   "dialog.saveTitle": "保存 Bayer RAW 文件",
   "dialog.rawFiles": "RAW 图像",
   "dialog.errorTitle": "gRAW 生成错误",
-  "error.positiveInteger": "请输入有效的正整数",
-  "error.nonNegativeInteger": "请输入有效的非负整数",
   "error.invalidDepth": "位深与存储格式不兼容",
   "error.widthMultiple4": "该 MIPI 格式要求宽度为 4 的倍数",
   "error.widthMultiple2": "MIPI12 要求宽度为 2 的倍数",
-  "error.stepsRange": "灰阶数量必须在 2 到 256 之间",
-  "error.pixelRange": "像素值超出当前位深范围",
   "error.sizeOverflow": "文件大小超过支持范围",
-  "error.backend": "后端校验未通过",
   "error.patternCfaMismatch": "当前 CFA 阵列不支持此测试图案",
+  "error.integerRange": "请输入 {min}–{max} 的整数",
   "error.required": "此项不能为空",
   "note.mipiLayout": "MIPI 格式已规定字节布局",
   "note.unpacked8": "每个像素占用 1 字节",
   "note.unpacked16": "每个像素占用 2 字节",
-  "about.title": "关于 gRAW",
   "about.product": "RAW 图像生成器",
   "about.version": "版本",
   "about.buildDate": "构建时间",
@@ -137,10 +123,8 @@ const zh: Record<string, string> = {
   "about.componentCount": "共 {count} 项",
 };
 
-const en: Record<string, string> = {
-  "app.name": "gRAW",
+const en: Record<keyof typeof zh, string> = {
   "app.subtitle": "RAW Generator",
-  "app.tagline": "Precision Bayer RAW test data",
   "header.language": "Language",
   "header.theme": "Theme",
   "header.fontSize": "Reading size",
@@ -164,8 +148,6 @@ const en: Record<string, string> = {
   "section.storageHint": "Configure depth, packing and byte layout",
   "section.file": "File Layout",
   "section.fileHint": "Configure offset, frame organization and alignment",
-  "section.advanced": "Advanced",
-  "section.advancedHint": "Control valid-bit placement and structural fill bytes",
   "section.summary": "Generation Info",
   "section.summaryHint": "File size and frame organization for the current parameters",
   "field.width": "Width",
@@ -191,7 +173,6 @@ const en: Record<string, string> = {
   "field.offsetFill": "Offset Fill",
   "field.rowFill": "Row Padding",
   "field.frameFill": "Frame Padding",
-  "field.hexValue": "Hex",
   "endian.little": "Little-endian",
   "endian.big": "Big-endian",
   "align.lsb": "LSB aligned",
@@ -218,7 +199,6 @@ const en: Record<string, string> = {
   "summary.offset": "Offset",
   "summary.frame": "Frame",
   "summary.padding": "Padding",
-  "summary.noPadding": "No padding",
   "status.ready": "Parameters valid — ready to generate",
   "status.invalid": "Correct the highlighted parameters to continue",
   "status.generating": "Generating RAW file",
@@ -231,9 +211,6 @@ const en: Record<string, string> = {
   "stage.framePadding": "Writing frame padding",
   "stage.finalizing": "Syncing output",
   "progress.frame": "Frame",
-  "progress.written": "Written",
-  "progress.speed": "Speed",
-  "progress.elapsed": "Elapsed",
   "progress.remaining": "ETA",
   "action.generate": "Generate RAW",
   "action.cancel": "Cancel",
@@ -243,21 +220,16 @@ const en: Record<string, string> = {
   "dialog.saveTitle": "Save Bayer RAW File",
   "dialog.rawFiles": "RAW images",
   "dialog.errorTitle": "gRAW Generation Error",
-  "error.positiveInteger": "Enter a valid positive integer",
-  "error.nonNegativeInteger": "Enter a valid non-negative integer",
   "error.invalidDepth": "Bit depth is incompatible with the storage format",
   "error.widthMultiple4": "This MIPI format requires a width divisible by 4",
   "error.widthMultiple2": "MIPI12 requires a width divisible by 2",
-  "error.stepsRange": "Gray steps must be between 2 and 256",
-  "error.pixelRange": "Pixel value is outside the current bit-depth range",
   "error.sizeOverflow": "File size exceeds the supported range",
-  "error.backend": "Backend validation failed",
   "error.patternCfaMismatch": "The selected test pattern is not supported by this CFA array",
+  "error.integerRange": "Enter an integer from {min} to {max}",
   "error.required": "This field is required",
   "note.mipiLayout": "Byte layout is defined by the MIPI format",
   "note.unpacked8": "Each pixel occupies one byte",
   "note.unpacked16": "Each pixel occupies two bytes",
-  "about.title": "About gRAW",
   "about.product": "RAW Generator",
   "about.version": "Version",
   "about.buildDate": "Build time",
@@ -277,6 +249,6 @@ const en: Record<string, string> = {
 export type Translate = (key: string) => string;
 
 export function createTranslator(language: Language): Translate {
-  const dictionary = language === "zh-CN" ? zh : en;
-  return (key: string) => dictionary[key] ?? zh[key] ?? key;
+  const dictionary: Record<string, string> = language === "zh-CN" ? zh : en;
+  return (key: string) => dictionary[key] ?? key;
 }

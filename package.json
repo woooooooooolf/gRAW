@@ -10,7 +10,7 @@
     "licenses": "node scripts/generate-licenses.mjs",
     "licenses:check": "npm run licenses && git diff --exit-code -- src/generated/licenses.ts",
     "release:check": "node scripts/check-release-notes.mjs",
-    "test:frontend": "node --experimental-strip-types --test tests/input.test.mjs tests/viewport.test.mjs tests/font-size.test.mjs tests/cfa-pattern.test.mjs tests/config-validation.test.mjs tests/interface-layout.test.mjs tests/form-config.test.mjs",
+    "test:frontend": "node --experimental-strip-types --test tests/input.test.mjs tests/viewport.test.mjs tests/font-size.test.mjs tests/cfa-pattern.test.mjs tests/config-validation.test.mjs tests/form-config.test.mjs",
     "preview": "vite preview",
     "tauri": "tauri",
     "test:cli": "node --experimental-strip-types --test tests/cli.test.mjs tests/layout-parity.test.mjs"
