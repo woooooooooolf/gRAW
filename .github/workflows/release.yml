@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release version, e.g. v0.8.0"
+        description: "Release version, e.g. v0.8.1"
         required: true
 
 permissions:
@@ -57,13 +57,7 @@ jobs:
 
       - name: Verify release version
         shell: pwsh
-        run: |
-          $expectedVersion = $env:VERSION -replace '^v', ''
-          $packageVersion = (Get-Content package.json -Raw | ConvertFrom-Json).version
-          $tauriVersion = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
-          if ($packageVersion -ne $expectedVersion -or $tauriVersion -ne $expectedVersion) {
-            throw "Release tag $env:VERSION does not match app versions: package=$packageVersion, tauri=$tauriVersion"
-          }
+        run: npm run versions:check -- "$env:VERSION"
 
       - name: Install frontend dependencies
         run: npm ci

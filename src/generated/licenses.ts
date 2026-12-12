@@ -1830,6 +1830,20 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   },
   {
     "ecosystem": "npm",
+    "name": "@biomejs/biome",
+    "version": "2.6.10",
+    "license": "MIT OR Apache-2.0",
+    "homepage": "https://biomejs.dev"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@biomejs/cli-win32-x64",
+    "version": "2.6.10",
+    "license": "MIT OR Apache-2.0",
+    "homepage": "https://biomejs.dev"
+  },
+  {
+    "ecosystem": "npm",
     "name": "@oxc-project/types",
     "version": "0.160.0",
     "license": "MIT",
@@ -1974,6 +1988,13 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
     "version": "4.0.7",
     "license": "MIT",
     "homepage": "https://github.com/micromatch/picomatch"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "playwright-core",
+    "version": "1.66.0",
+    "license": "Apache-2.0",
+    "homepage": "https://playwright.dev"
   },
   {
     "ecosystem": "npm",

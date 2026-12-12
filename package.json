@@ -8,12 +8,16 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "licenses": "node scripts/generate-licenses.mjs",
-    "licenses:check": "npm run licenses && git diff --exit-code -- src/generated/licenses.ts",
+    "licenses:check": "node scripts/generate-licenses.mjs --check",
     "release:check": "node scripts/check-release-notes.mjs",
     "test:frontend": "node --experimental-strip-types --test tests/input.test.mjs tests/viewport.test.mjs tests/font-size.test.mjs tests/cfa-pattern.test.mjs tests/config-validation.test.mjs tests/form-config.test.mjs",
     "preview": "vite preview",
     "tauri": "tauri",
-    "test:cli": "node --experimental-strip-types --test tests/cli.test.mjs tests/layout-parity.test.mjs"
+    "test:cli": "node --experimental-strip-types --test tests/cli.test.mjs tests/layout-parity.test.mjs",
+    "test:ui": "node --test tests/ui.test.mjs",
+    "versions:check": "node scripts/check-versions.mjs",
+    "lint": "biome check src && biome lint tests scripts",
+    "format": "biome format --write src"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.13.0",
@@ -23,11 +27,16 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
     "@tauri-apps/cli": "^2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "playwright-core": "^1.66.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

@@ -11,6 +11,7 @@ const cargo = JSON.parse(
     "cargo",
     [
       "metadata",
+      "--locked",
       "--format-version",
       "1",
       "--filter-platform",
@@ -99,6 +100,15 @@ export interface ThirdPartyComponent {
 export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = ${JSON.stringify(components, null, 2)};
 `;
 const destination = join(root, "src", "generated", "licenses.ts");
-mkdirSync(dirname(destination), { recursive: true });
-writeFileSync(destination, output, "utf8");
-console.log(`Generated ${components.length} third-party component records.`);
+if (process.argv.includes("--check")) {
+  if (!existsSync(destination) || readFileSync(destination, "utf8") !== output) {
+    console.error("Third-party component data is stale. Run npm ci and npm run licenses.");
+    process.exitCode = 1;
+  } else {
+    console.log(`Verified ${components.length} third-party component records.`);
+  }
+} else {
+  mkdirSync(dirname(destination), { recursive: true });
+  writeFileSync(destination, output, "utf8");
+  console.log(`Generated ${components.length} third-party component records.`);
+}

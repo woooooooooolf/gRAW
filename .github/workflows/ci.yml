@@ -42,17 +42,26 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Check version consistency
+        run: npm run versions:check
+
       - name: Check release notes
         run: npm run release:check
 
       - name: Check third-party license data
         run: npm run licenses:check
 
+      - name: Check frontend formatting and lint rules
+        run: npm run lint
+
       - name: Run frontend tests
         run: npm run test:frontend
 
       - name: Build frontend
         run: npm run build
+
+      - name: Exercise the built UI in Edge
+        run: npm run test:ui
 
       - name: Check Rust formatting
         run: cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
