@@ -1,25 +1,48 @@
+import type { CSSProperties } from "react";
 import type { CfaPattern, PixelValues } from "../types";
 
-const baseMatrices: Record<string, string[][]> = {
-  rggb: [["R", "Gr"], ["Gb", "B"]],
-  grbg: [["Gr", "R"], ["B", "Gb"]],
-  gbrg: [["Gb", "B"], ["R", "Gr"]],
-  bggr: [["B", "Gb"], ["Gr", "R"]],
-};
+type Channel = keyof PixelValues;
+const labels: Record<Channel, string> = { mono: "M", r: "R", gr: "Gr", gb: "Gb", b: "B" };
 
-function matrixFor(pattern: CfaPattern): string[][] {
-  if (pattern === "mono") return [["M"]];
-  const quad = pattern.startsWith("quad");
-  const key = quad
-    ? `${pattern.charAt(4).toLowerCase()}${pattern.slice(5)}`
-    : pattern;
-  const base = baseMatrices[key];
-  if (!quad) return base;
-  return base.flatMap((row) => [
-    row.flatMap((value) => [value, value]),
-    row.flatMap((value) => [value, value]),
-  ]);
+function tile(rows: Channel[][], blockSize = 1) {
+  // Grid coordinates are the identity of each CFA sample, including repeated Quad cells.
+  const columns = rows[0].length * blockSize;
+  const cells = Array.from({ length: rows.length * blockSize * columns }, (_, index) => {
+    const x = index % columns;
+    const y = Math.floor(index / columns);
+    const channel = rows[Math.floor(y / blockSize)][Math.floor(x / blockSize)];
+    return { position: `${x},${y}`, channel };
+  });
+  return { columns, cells };
 }
+
+const rggb: Channel[][] = [
+  ["r", "gr"],
+  ["gb", "b"],
+];
+const grbg: Channel[][] = [
+  ["gr", "r"],
+  ["b", "gb"],
+];
+const gbrg: Channel[][] = [
+  ["gb", "b"],
+  ["r", "gr"],
+];
+const bggr: Channel[][] = [
+  ["b", "gb"],
+  ["gr", "r"],
+];
+const matrices = {
+  mono: tile([["mono"]]),
+  rggb: tile(rggb),
+  grbg: tile(grbg),
+  gbrg: tile(gbrg),
+  bggr: tile(bggr),
+  quadRggb: tile(rggb, 2),
+  quadGrbg: tile(grbg, 2),
+  quadGbrg: tile(gbrg, 2),
+  quadBggr: tile(bggr, 2),
+} satisfies Record<CfaPattern, ReturnType<typeof tile>>;
 
 export function CfaPreview({
   pattern,
@@ -30,31 +53,23 @@ export function CfaPreview({
   values: PixelValues;
   maxValue: number;
 }) {
-  const matrix = matrixFor(pattern);
+  const { columns, cells } = matrices[pattern];
   return (
-    <div className="cfa-preview" aria-label={pattern}>
-      <div
-        className="cfa-grid"
-        style={{
-          gridTemplateColumns: `repeat(${matrix[0].length}, 1fr)`,
-        }}
-      >
-        {matrix.flatMap((row, rowIndex) =>
-          row.map((channel, columnIndex) => {
-            const key = channel === "M" ? "mono" : channel.toLowerCase();
-            const value = values[key as keyof PixelValues];
-            const intensity = Math.max(0.2, value / Math.max(1, maxValue));
-            return (
-              <div
-                className={`cfa-cell channel-${channel.toLowerCase()}`}
-                key={`${rowIndex}-${columnIndex}`}
-                style={{ "--channel-intensity": intensity } as React.CSSProperties}
-              >
-                {channel}
-              </div>
-            );
-          }),
-        )}
+    <div className="cfa-preview" role="img" aria-label={pattern}>
+      <div className="cfa-grid" style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
+        {cells.map(({ channel, position }) => (
+          <div
+            className={`cfa-cell channel-${labels[channel].toLowerCase()}`}
+            key={position}
+            style={
+              {
+                "--channel-intensity": Math.max(0.2, Math.min(1, values[channel] / maxValue)),
+              } as CSSProperties
+            }
+          >
+            {labels[channel]}
+          </div>
+        ))}
       </div>
       <span className="cfa-origin">0,0</span>
     </div>

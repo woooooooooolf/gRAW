@@ -30,12 +30,12 @@ export function LayoutSummary({
       <div className="size-hero">
         <span>{t("summary.total")}</span>
         <strong>
-          {formatInteger(layout.totalSize, locale)} {t("unit.bytes")}
+          {exactBytes(layout.totalSize, locale)} {t("unit.bytes")}
           <small>({formatBytes(layout.totalSize, locale)})</small>
         </strong>
       </div>
 
-      <div className="file-map" aria-label={t("section.summary")}>
+      <section className="file-map" aria-label={t("section.summary")}>
         {hasOffset && (
           <div className="file-segment offset">
             <span>{t("summary.offset")}</span>
@@ -66,7 +66,7 @@ export function LayoutSummary({
             )}
           </>
         )}
-      </div>
+      </section>
 
       <div className="metrics-grid">
         <Metric
@@ -113,7 +113,20 @@ function Metric({
     <div className="metric">
       <span>{label}</span>
       <strong>{value}</strong>
-      <small>{formatInteger(exact, locale)} B</small>
+      <small>{exactBytes(exact, locale)} B</small>
     </div>
+  );
+}
+
+// Keep long byte counts readable without splitting a digit group or changing copied text.
+function exactBytes(value: bigint, locale: string) {
+  const groups = formatInteger(value, locale).split(/(?<=\D)/);
+  const middle = Math.ceil(groups.length / 2);
+  return (
+    <>
+      {groups.slice(0, middle).join("")}
+      <wbr />
+      {groups.slice(middle).join("")}
+    </>
   );
 }

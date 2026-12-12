@@ -1,0 +1,151 @@
+/* Deep Sea also supplies the initial palette before preferences are loaded. */
+:root {
+  font-family: Inter, "Segoe UI Variable", "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+  color: var(--text);
+  --danger: #f47682;
+  --danger-soft: rgba(244, 118, 130, 0.14);
+  --success: #59d59b;
+  --button-text: #041516;
+  --radius: 15px;
+  --compact-width: 860px;
+  --compact-height: 600px;
+  --viewport-scale: 1;
+  --text-scale: 1;
+  --bg: #061215;
+  --bg-elevated: #0a1b20;
+  --surface: rgba(13, 34, 40, 0.94);
+  --surface-strong: #10272d;
+  --surface-soft: rgba(24, 55, 63, 0.58);
+  --field-bg: rgba(3, 16, 20, 0.8);
+  --border: rgba(112, 181, 190, 0.18);
+  --border-strong: rgba(112, 211, 214, 0.34);
+  --text: #e2f0f1;
+  --text-soft: #9eb5ba;
+  --text-dim: #708a90;
+  --accent: #20c5c8;
+  --accent-bright: #75eee8;
+  --accent-soft: rgba(32, 197, 200, 0.15);
+  --accent-shadow: rgba(20, 212, 210, 0.24);
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+}
+
+:root[data-theme="obsidian-violet"] {
+  --bg: #0e0a14;
+  --bg-elevated: #17101f;
+  --surface: rgba(31, 22, 42, 0.95);
+  --surface-strong: #281d35;
+  --surface-soft: rgba(62, 42, 82, 0.54);
+  --field-bg: rgba(13, 8, 19, 0.82);
+  --border: rgba(191, 159, 223, 0.18);
+  --border-strong: rgba(194, 151, 239, 0.36);
+  --text: #f0e8f7;
+  --text-soft: #b7a5c5;
+  --text-dim: #887794;
+  --accent: #9f73e5;
+  --accent-bright: #d1b5ff;
+  --accent-soft: rgba(159, 115, 229, 0.17);
+  --accent-shadow: rgba(149, 92, 231, 0.27);
+  --shadow: 0 14px 34px rgba(2, 0, 8, 0.34);
+  --radius: 12px;
+}
+
+:root[data-theme="deep-space"] {
+  --bg: #050a18;
+  --bg-elevated: #091328;
+  --surface: rgba(12, 26, 53, 0.94);
+  --surface-strong: #11264a;
+  --surface-soft: rgba(30, 61, 107, 0.53);
+  --field-bg: rgba(4, 10, 27, 0.84);
+  --border: rgba(117, 157, 224, 0.18);
+  --border-strong: rgba(94, 151, 244, 0.38);
+  --text: #e8f0ff;
+  --text-soft: #a5b6d1;
+  --text-dim: #7185a7;
+  --accent: #4b86e8;
+  --accent-bright: #8fc0ff;
+  --accent-soft: rgba(75, 134, 232, 0.18);
+  --accent-shadow: rgba(62, 131, 242, 0.28);
+  --shadow: 0 14px 36px rgba(0, 3, 13, 0.36);
+  --radius: 10px;
+}
+
+:root[data-theme="glacier"],
+:root[data-theme="mist-violet"],
+:root[data-theme="clear-sky"] {
+  color-scheme: light;
+  --danger: #c64a59;
+  --danger-soft: rgba(198, 74, 89, 0.11);
+  --success: #269b68;
+  --button-text: #ffffff;
+}
+
+:root[data-theme="glacier"] {
+  --bg: #eaf4f5;
+  --bg-elevated: #f8fcfc;
+  --surface: rgba(255, 255, 255, 0.94);
+  --surface-strong: #ffffff;
+  --surface-soft: rgba(210, 232, 234, 0.66);
+  --field-bg: #f1f8f8;
+  --border: rgba(39, 93, 101, 0.16);
+  --border-strong: rgba(17, 125, 133, 0.3);
+  --text: #183338;
+  --text-soft: #526e74;
+  --text-dim: #718a90;
+  --accent: #009ba3;
+  --accent-bright: #087981;
+  --accent-soft: rgba(0, 155, 163, 0.13);
+  --accent-shadow: rgba(0, 135, 144, 0.19);
+  --shadow: 0 10px 24px rgba(31, 67, 73, 0.1);
+}
+
+:root[data-theme="mist-violet"] {
+  --bg: #f3edf7;
+  --bg-elevated: #fffaff;
+  --surface: rgba(255, 252, 255, 0.96);
+  --surface-strong: #fffaff;
+  --surface-soft: rgba(229, 215, 239, 0.62);
+  --field-bg: #faf5fc;
+  --border: rgba(101, 70, 123, 0.16);
+  --border-strong: rgba(126, 76, 164, 0.31);
+  --text: #382842;
+  --text-soft: #735f7f;
+  --text-dim: #917f9b;
+  --accent: #9161bb;
+  --accent-bright: #704294;
+  --accent-soft: rgba(145, 97, 187, 0.14);
+  --accent-shadow: rgba(126, 75, 169, 0.2);
+  --shadow: 0 11px 28px rgba(71, 42, 88, 0.11);
+  --radius: 13px;
+}
+
+:root[data-theme="clear-sky"] {
+  --bg: #eaf3fb;
+  --bg-elevated: #f8fbff;
+  --surface: rgba(255, 255, 255, 0.95);
+  --surface-strong: #ffffff;
+  --surface-soft: rgba(210, 228, 247, 0.67);
+  --field-bg: #f2f7fc;
+  --border: rgba(42, 86, 133, 0.16);
+  --border-strong: rgba(37, 111, 185, 0.31);
+  --text: #1d334a;
+  --text-soft: #5a7189;
+  --text-dim: #7b8fa4;
+  --accent: #3b82cf;
+  --accent-bright: #2364a9;
+  --accent-soft: rgba(59, 130, 207, 0.14);
+  --accent-shadow: rgba(41, 111, 185, 0.2);
+  --shadow: 0 10px 26px rgba(34, 73, 113, 0.11);
+  --radius: 9px;
+}
+
+:root[data-font-size="comfortable"] {
+  --text-scale: 1.1;
+}
+
+:root[data-font-size="large"] {
+  --text-scale: 1.2;
+}

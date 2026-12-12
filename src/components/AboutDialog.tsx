@@ -1,54 +1,77 @@
-import { useEffect, useState } from "react";
-import type { Translate } from "../i18n";
+import { type KeyboardEvent, useLayoutEffect, useRef, useState } from "react";
 import { THIRD_PARTY_COMPONENTS } from "../generated/licenses";
+import type { Translate } from "../i18n";
 
 type AboutView = "about" | "licenses";
-
-export function AboutDialog({
-  open,
-  onClose,
-  t,
-}: {
-  open: boolean;
+interface AboutDialogProps {
   onClose: () => void;
   t: Translate;
-}) {
+}
+
+const version = `V${__APP_VERSION__}`;
+
+export function AboutDialog({ open, ...props }: AboutDialogProps & { open: boolean }) {
+  return open ? <AboutModal {...props} /> : null;
+}
+
+function AboutModal({ onClose, t }: AboutDialogProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const [view, setView] = useState<AboutView>("about");
 
-  useEffect(() => {
-    if (open) setView("about");
-  }, [open]);
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        if (view === "licenses") setView("about");
-        else onClose();
-      }
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!dialog.contains(document.activeElement)) {
+      const selector = view === "licenses" ? ".back-button" : ".license-entry";
+      dialog.querySelector<HTMLButtonElement>(selector)?.focus();
     }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose, open, view]);
+  }, [view]);
 
-  if (!open) return null;
+  function dismiss() {
+    if (view === "licenses") setView("about");
+    else onClose();
+  }
+
   return (
-    <div className="modal-backdrop" onMouseDown={onClose}>
-      <section
-        className={`about-dialog view-${view}`}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="about-title"
-        onMouseDown={(event) => event.stopPropagation()}
-      >
-        {view === "about" ? (
-          <AboutOverview onClose={onClose} onOpenLicenses={() => setView("licenses")} t={t} />
-        ) : (
-          <LicenseView onBack={() => setView("about")} t={t} />
-        )}
-      </section>
-    </div>
+    <dialog
+      ref={dialogRef}
+      className={`about-dialog view-${view}`}
+      aria-labelledby="about-title"
+      onKeyDown={keepTabInDialog}
+      onCancel={(event) => {
+        event.preventDefault();
+        dismiss();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      {view === "about" ? (
+        <AboutOverview onClose={onClose} onOpenLicenses={() => setView("licenses")} t={t} />
+      ) : (
+        <LicenseView onBack={dismiss} t={t} />
+      )}
+    </dialog>
   );
+}
+
+// WebView2 can otherwise move focus out of the document at the tab boundaries.
+function keepTabInDialog(event: KeyboardEvent<HTMLDialogElement>) {
+  if (event.key !== "Tab") return;
+  const controls = event.currentTarget.querySelectorAll<HTMLElement>("button, [tabindex='0']");
+  const first = controls[0];
+  const last = controls[controls.length - 1];
+  if (event.target === (event.shiftKey ? first : last)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
 }
 
 function AboutOverview({
@@ -62,7 +85,12 @@ function AboutOverview({
 }) {
   return (
     <div className="about-overview">
-      <button className="modal-close" onClick={onClose} aria-label={t("action.close")}>
+      <button
+        type="button"
+        className="modal-close"
+        onClick={onClose}
+        aria-label={t("action.close")}
+      >
         ×
       </button>
       <div className="about-heading">
@@ -70,18 +98,18 @@ function AboutOverview({
         <div>
           <h2 id="about-title">gRAW</h2>
           <p>{t("about.product")}</p>
-          <span>V0.8.0</span>
+          <span>{version}</span>
         </div>
       </div>
       <p className="about-description">{t("about.description")}</p>
       <div className="about-facts">
-        <Fact label={t("about.version")} value="V0.8.0" />
+        <Fact label={t("about.version")} value={version} />
         <Fact label={t("about.buildDate")} value={__BUILD_DATE__} />
         <Fact label={t("about.platform")} value={t("about.platformValue")} />
         <Fact label={t("about.designer")} value={t("about.designerValue")} />
         <Fact label={t("about.implementation")} value={t("about.implementationValue")} />
       </div>
-      <button className="license-entry" onClick={onOpenLicenses}>
+      <button type="button" className="license-entry" onClick={onOpenLicenses}>
         <span>
           <strong>{t("about.licenses")}</strong>
           <small>
@@ -102,7 +130,7 @@ function LicenseView({ onBack, t }: { onBack: () => void; t: Translate }) {
   return (
     <div className="license-view">
       <header className="license-view-header">
-        <button className="back-button" onClick={onBack}>
+        <button type="button" className="back-button" onClick={onBack}>
           <span aria-hidden="true">‹</span>
           {t("action.back")}
         </button>
@@ -117,7 +145,8 @@ function LicenseView({ onBack, t }: { onBack: () => void; t: Translate }) {
           </p>
         </div>
       </header>
-      <div className="license-list">
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: Page Up/Down must reach this scrollable region in WebView2. */}
+      <section className="license-list" aria-labelledby="about-title" tabIndex={0}>
         {THIRD_PARTY_COMPONENTS.map((component) => (
           <div
             className="license-row"
@@ -130,7 +159,7 @@ function LicenseView({ onBack, t }: { onBack: () => void; t: Translate }) {
             <code>{component.license}</code>
           </div>
         ))}
-      </div>
+      </section>
     </div>
   );
 }

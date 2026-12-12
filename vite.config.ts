@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import manifest from "./package.json" with { type: "json" };
 
 // @ts-expect-error process is a nodejs global
 const host = process.env.TAURI_DEV_HOST;
@@ -17,6 +18,7 @@ const buildDate = new Intl.DateTimeFormat("sv-SE", {
 // https://vite.dev/config/
 export default defineConfig(async () => ({
   define: {
+    __APP_VERSION__: JSON.stringify(manifest.version),
     __BUILD_DATE__: JSON.stringify(`${buildDate} +08:00`),
   },
   plugins: [react()],
