@@ -1075,21 +1075,21 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "serde",
-    "version": "1.0.229",
+    "version": "1.0.230",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://serde.rs"
   },
   {
     "ecosystem": "Cargo",
     "name": "serde_core",
-    "version": "1.0.229",
+    "version": "1.0.230",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://serde.rs"
   },
   {
     "ecosystem": "Cargo",
     "name": "serde_derive",
-    "version": "1.0.229",
+    "version": "1.0.230",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://serde.rs"
   },
@@ -1103,7 +1103,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "Cargo",
     "name": "serde_json",
-    "version": "1.0.154",
+    "version": "1.0.157",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://github.com/serde-rs/json"
   },
@@ -1831,28 +1831,28 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "npm",
     "name": "@biomejs/biome",
-    "version": "2.6.10",
+    "version": "2.6.11",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://biomejs.dev"
   },
   {
     "ecosystem": "npm",
     "name": "@biomejs/cli-win32-x64",
-    "version": "2.6.10",
+    "version": "2.6.11",
     "license": "MIT OR Apache-2.0",
     "homepage": "https://biomejs.dev"
   },
   {
     "ecosystem": "npm",
     "name": "@oxc-project/types",
-    "version": "0.160.0",
+    "version": "0.161.0",
     "license": "MIT",
     "homepage": "https://oxc.rs"
   },
   {
     "ecosystem": "npm",
     "name": "@rolldown/binding-win32-x64-msvc",
-    "version": "1.3.4",
+    "version": "1.4.0",
     "license": "MIT",
     "homepage": "https://rolldown.rs/"
   },
@@ -2020,7 +2020,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "npm",
     "name": "rolldown",
-    "version": "1.3.4",
+    "version": "1.4.0",
     "license": "MIT",
     "homepage": "https://rolldown.rs/"
   },
@@ -2055,7 +2055,7 @@ export const THIRD_PARTY_COMPONENTS: ThirdPartyComponent[] = [
   {
     "ecosystem": "npm",
     "name": "vite",
-    "version": "8.4.1",
+    "version": "8.4.2",
     "license": "MIT",
     "homepage": "https://vite.dev"
   }

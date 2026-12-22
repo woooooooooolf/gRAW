@@ -34,8 +34,7 @@ export const MONOCHROME_TEST_PATTERNS = [
 export const COLOR_TEST_PATTERNS = ["colorBars", "colorGradient", "rgbGradient"] as const;
 
 export type TestPattern =
-  | (typeof MONOCHROME_TEST_PATTERNS)[number]
-  | (typeof COLOR_TEST_PATTERNS)[number];
+  (typeof MONOCHROME_TEST_PATTERNS)[number] | (typeof COLOR_TEST_PATTERNS)[number];
 export type Endianness = "little" | "big";
 export type BitAlignment = "lsb" | "msb";
 
@@ -100,10 +99,5 @@ export interface GenerationResult {
 
 export type Language = "zh-CN" | "en-US";
 export type ThemeId =
-  | "deep-sea"
-  | "obsidian-violet"
-  | "deep-space"
-  | "glacier"
-  | "mist-violet"
-  | "clear-sky";
+  "deep-sea" | "obsidian-violet" | "deep-space" | "glacier" | "mist-violet" | "clear-sky";
 export type FontSize = "standard" | "comfortable" | "large";
