@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+/src/generated/licenses.ts
 *.local
 
 # Local release and visual-QA artifacts

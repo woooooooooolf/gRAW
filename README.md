@@ -96,11 +96,10 @@ gRAW 用于生成确定性的无文件头 RAW 测试图像，适合传感器图�
 
 ```powershell
 npm ci
-npm run licenses
 npm run tauri dev
 ```
 
-`npm run licenses` 会根据当前 Windows x64 依赖重新生成 **关于 → 开源组件** 中展示的第三方组件清单。
+`npm run dev` 和 `npm run build` 会自动为 **关于 → 开源组件** 生成 Windows x64 依赖清单，Tauri 开发和构建也会执行这一步。清单不纳入 Git。需要在启动前单独生成时，运行 `npm run licenses`。
 
 ## 构建与质量检查
 
@@ -108,7 +107,8 @@ npm run tauri dev
 | --- | --- |
 | `npm run versions:check` | 核对前端、锁文件、Tauri 和 Cargo 的版本 |
 | `npm run release:check` | 检查发布说明格式 |
-| `npm run licenses:check` | 在内存中生成并比对第三方组件清单，不改写文件 |
+| `npm run licenses:check` | 生成或构建后，核对清单与实际依赖及许可证，不改写文件 |
+| `npm run test:licenses` | 测试许可证完整性检查和变更摘要 |
 | `npm run lint` | 检查前端 TS/TSX 格式及 React Hooks 规则 |
 | `npm run build` | 对 React 前端进行类型检查和生产构建 |
 | `npm run test:frontend` | 执行输入、窗口缩放、字号、CFA 和界面回归测试 |
@@ -131,12 +131,14 @@ Get-FileHash -Algorithm SHA256 .\gRAW-v<版本>-windows-x64.exe
 
 [GitHub Actions 工作流](./.github/workflows/ci.yml)会在推送、拉取请求和手动触发时运行，并安装 Node.js 与 Rust 后检查：
 
-- 第三方组件清单一致性。
+- Windows x64 依赖与第三方组件清单的一致性，缺失或未知许可证会使检查失败。
 - 前端测试和生产构建。
 - Rust 格式与严格代码检查。
 - Rust 单元测试、浏览器交互测试和基于 Windows 可执行文件的 CLI 端到端测试。
 
 顶部徽章显示 CI 与最新发布状态。
+
+PR 的 CI 摘要会对照目标分支列出组件的新增、移除、版本更新和许可证变化。Dependabot 按 npm、Cargo 和 GitHub Actions 分组提交常规次版本及补丁更新，主版本升级单独审核。
 
 此外，[发布工作流](./.github/workflows/release.yml) 会在推送 `v*` 标签时自动构建便携版并创建 GitHub Release：每个平台和架构仅上传 `gRAW-v<版本>-windows-x64.exe` 及其同名 `.exe.sha256` 校验文件，不额外压缩。发布说明取自仓库根目录的 `RELEASE_NOTES.md`，使用简体中文，正文仅包含 `Changed`、`Fixed`、`Docs` 小标题及无序列表。完整约束见[发布流程](./CONTRIBUTING.md#发布流程)。
 

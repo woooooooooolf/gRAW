@@ -96,11 +96,10 @@ When a color pattern is active and the CFA is changed to Mono, gRAW automaticall
 
 ```powershell
 npm ci
-npm run licenses
 npm run tauri dev
 ```
 
-`npm run licenses` regenerates the third-party component list shown under **About → Open-source components** for the current Windows x64 dependency set.
+`npm run dev` and `npm run build` automatically generate the Windows x64 dependency list for **About → Open-source components**. Tauri development and builds use the same commands. Git ignores the generated file. Run `npm run licenses` to generate it separately.
 
 ## Build and quality checks
 
@@ -108,7 +107,8 @@ npm run tauri dev
 | --- | --- |
 | `npm run versions:check` | Check package, lockfile, Tauri and Cargo versions |
 | `npm run release:check` | Check the release note format |
-| `npm run licenses:check` | Compare generated component data in memory without modifying files |
+| `npm run licenses:check` | After generation or build, verify component data and licenses against dependencies without rewriting the file |
+| `npm run test:licenses` | Test license checks and change summaries |
 | `npm run lint` | Check TypeScript/TSX formatting and React Hooks rules |
 | `npm run build` | Type-check and build the React frontend |
 | `npm run test:frontend` | Run input, viewport, typography, CFA, and interface regression tests |
@@ -131,12 +131,14 @@ Compare the printed hash with the content of the `.sha256` file to confirm file 
 
 The [GitHub Actions workflow](./.github/workflows/ci.yml) runs on pushes, pull requests, and manual dispatch. It installs Node.js and Rust, then verifies:
 
-- Third-party component data consistency.
+- Windows x64 component data and license consistency. Missing or unknown licenses fail the check.
 - Frontend tests and production build.
 - Rust formatting and strict lint checks.
 - Rust unit tests, browser interaction tests and CLI end-to-end tests against the Windows executable.
 
 The badges above show the live CI and latest release status.
+
+Each PR’s CI summary compares components with the target branch and lists additions, removals, version updates and license changes. Dependabot groups routine minor and patch updates by ecosystem (npm, Cargo and GitHub Actions). Major versions are reviewed separately.
 
 In addition, the [release workflow](./.github/workflows/release.yml) builds the portable executable and creates a GitHub Release whenever a `v*` tag is pushed. Each platform and architecture ships only the executable (`gRAW-v<version>-windows-x64.exe` for Windows x64) and its matching `.exe.sha256` checksum file, without an additional archive. Release notes come from `RELEASE_NOTES.md` and use Simplified Chinese bullet lists under `Changed`, `Fixed`, and `Docs`, with no top-level heading or translations. See the [release policy](./CONTRIBUTING.md#发布流程).
 

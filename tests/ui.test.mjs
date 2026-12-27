@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import test, { after, before } from "node:test";
 import { chromium } from "playwright-core";
+import { collectComponents } from "../scripts/license-data.mjs";
 
 const root = resolve("dist");
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
@@ -251,6 +252,13 @@ test("About keeps keyboard focus, supports nested Escape and shows the build ver
   }
   await p.click(".license-entry");
   await p.waitForSelector(".license-list");
+  const entries = await p.locator(".license-row").evaluateAll((rows) =>
+    rows.map((row) => [...row.children].map((cell) => cell.textContent)),
+  );
+  const expected = collectComponents(process.cwd()).map(({ name, version, ecosystem, license }) =>
+    [name, version, ecosystem, license],
+  );
+  assert.deepEqual(entries, expected);
   await p.keyboard.press("Escape");
   await p.waitForSelector(".about-overview");
   await p.keyboard.press("Escape");
