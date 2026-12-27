@@ -13,7 +13,6 @@
 
 ```powershell
 npm ci
-npm run licenses   # 重新生成第三方许可证数据
 npm run tauri dev
 ```
 
@@ -24,15 +23,26 @@ npm run tauri dev
 - `npm run versions:check`：核对前端、锁文件、Tauri 和 Rust 的版本号
 - `npm run release:check`：核对发布说明格式
 - `npm run lint`：检查前端 TypeScript、React Hooks 和格式，`npm run format` 仅格式化源文件
-- `npm run licenses:check`：第三方组件清单与锁文件一致
+- `npm run test:licenses` 检查组件完整性、平台筛选、重复版本和 CI 摘要
 - `npm run test:frontend`：前端回归测试
-- `npm run build`：前端类型检查与生产构建
+- `npm run build` 自动生成第三方组件清单，执行前端类型检查和生产构建
+- `npm run licenses:check` 在构建后重新读取依赖并比对清单，缺失或不一致会失败，不会改写文件
 - `npm run test:ui`：构建前端后用本机 Edge 无头验证交互，原生接口由测试替身提供。可设置 `GRAW_BROWSER` 指向其他 Chromium 可执行文件
 - `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check`：Rust 格式检查
 - `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --all-features -- -D warnings`：严格 Rust 代码检查
 - `cargo test --manifest-path src-tauri/Cargo.toml`：Rust 测试
 - `npm run tauri build -- --no-bundle`：构建实际 Windows Release EXE
 - `npm run test:cli`：对 Release EXE 运行命令行端到端测试（可用 GRAW_EXE 指定其他构建路径）
+
+## 第三方组件清单
+
+`src/generated/licenses.ts` 是本地构建产物，Git 忽略该文件。`npm run dev` 和 `npm run build` 启动前会自动生成它，Tauri 也通过这两个入口启动前端。新检出的工作区如需先在编辑器中使用类型信息，请在 `npm ci` 后执行 `npm run licenses`。
+
+生成脚本按 `package-lock.json` 核对 Windows x64 适用的 npm 包及安装版本，包括适用的原生可选包。Rust 组件来自 `cargo metadata --locked` 的 Windows x64 依赖图。两个生态均需有记录，缺失、空白、`UNKNOWN` 或同一组件版本的冲突许可证都会导致失败。安装不完整时请检查 npm 日志并重新执行 `npm ci`。
+
+CI 使用同一脚本分别读取当前依赖和基准依赖。PR 以目标分支提交为基准，普通分支推送以推送前的提交为基准。新分支、强制推送、标签及手动运行仅显示当前统计。基准目录单独执行 `npm ci --ignore-scripts`。如需本地比较，可将 `LICENSE_BASE_DIR` 指向已安装依赖的基准工作区，运行 `npm run licenses -- --summary`。
+
+Dependabot 每周按 npm、Cargo、GitHub Actions 三组提交常规次版本和补丁更新。主版本升级单独处理，安全更新沿用现有策略。审核时请查看 CI 摘要中的组件增减、版本与许可证变化。
 
 ## 桌面回归验收
 

@@ -48,8 +48,27 @@ jobs:
       - name: Check release notes
         run: npm run release:check
 
-      - name: Check third-party license data
-        run: npm run licenses:check
+      - name: Check out license baseline
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_type == 'branch' && !github.event.created && !github.event.forced)
+        id: license_base
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+          path: .license-base
+          persist-credentials: false
+
+      - name: Install baseline dependencies without lifecycle scripts
+        if: steps.license_base.outcome == 'success'
+        working-directory: .license-base
+        run: npm ci --ignore-scripts --prefer-offline --no-audit --no-fund
+
+      - name: Generate third-party licenses and summarize changes
+        env:
+          LICENSE_BASE_DIR: ${{ steps.license_base.outcome == 'success' && '.license-base' || '' }}
+        run: npm run licenses -- --summary
+
+      - name: Test license validation and summaries
+        run: npm run test:licenses
 
       - name: Check frontend formatting and lint rules
         run: npm run lint
@@ -59,6 +78,9 @@ jobs:
 
       - name: Build frontend
         run: npm run build
+
+      - name: Verify generated third-party license data
+        run: npm run licenses:check
 
       - name: Exercise the built UI in Edge
         run: npm run test:ui

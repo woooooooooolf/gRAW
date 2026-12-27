@@ -62,11 +62,11 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      - name: Regenerate third-party license data
-        run: npm run licenses
-
       - name: Build portable executable
         run: npm run tauri build -- --no-bundle
+
+      - name: Verify bundled license data
+        run: npm run licenses:check
 
       - name: Test release CLI
         run: npm run test:cli
